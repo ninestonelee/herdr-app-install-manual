@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>윈도우에 허더 앱과 herdr-app 스킬 설치</title>
+<style>
+:root{--bg:#eef4f2;--ink:#12263a;--muted:#6d8192;--navy:#173a5d;--teal:#089aa2;--teal-soft:#e1f3f3;--teal-deep:#066c72;--line:#d9e5e2;--code-bg:#102234;--code-ink:#d9e8eb;--amber:#c98712;--amber-soft:#fbf0d9;--green:#17996a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 ui-sans-serif,-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","Segoe UI",sans-serif;word-break:keep-all}
+main{max-width:720px;margin:0 auto;padding:20px 16px 70px}
+header{background:var(--navy);color:#fff;border-radius:14px;padding:22px}
+header h1{margin:0 0 6px;font-size:23px;line-height:1.4}
+header p{margin:0;color:#cfe3ea;font-size:15px}
+h2{font-size:19px;margin:28px 0 10px;color:var(--navy)}
+h2 b{background:var(--teal);color:#fff;border-radius:8px;padding:1px 10px;margin-right:8px;font-size:15px}
+.step{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0}
+.step p{margin:0 0 6px}
+.step .t{font-weight:700}
+pre{background:var(--code-bg);color:var(--code-ink);border-radius:9px;padding:12px 14px;margin:8px 0 4px;font:13.5px/1.6 ui-monospace,Consolas,Menlo,monospace;white-space:pre-wrap;word-break:break-all}
+.cp{background:var(--teal);color:#fff;border:0;border-radius:8px;padding:5px 14px;font:inherit;font-size:14px;cursor:pointer}
+.cp.done{background:var(--green)}
+code{background:var(--teal-soft);color:var(--teal-deep);padding:1px 6px;border-radius:5px;font:14px ui-monospace,Consolas,monospace}
+.note{background:var(--amber-soft);border-left:4px solid var(--amber);border-radius:8px;padding:10px 13px;margin:10px 0;font-size:14.5px}
+.s{font-size:13.5px;color:var(--muted)}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:10px 0}
+summary{cursor:pointer;font-weight:700}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>윈도우에 허더(Herdr) 앱과<br>herdr-app 스킬 설치</h1>
+  <p>PowerShell을 열고, 아래 상자의 <b>복사</b>를 눌러 붙여넣기만 하면 됩니다. (붙여넣기는 창 안에서 마우스 오른쪽 클릭)</p>
+</header>
+
+<h2><b>1</b>허더 앱 설치</h2>
+<div class="step">
+  <p class="t">① PowerShell에 붙여넣고 엔터</p>
+  <button class="cp" data-c="c1">복사</button>
+  <pre id="c1">irm https://releases.herdr.dev/app/install.ps1 | iex</pre>
+  <p class="s">x64 윈도우 10(1803 이상)에서 됩니다. 앱과 함께 엔진(herdr-core, 명령 이름 <code>hc</code>)도 깔리고, 시작 메뉴에 Herdr가 생깁니다.</p>
+</div>
+<div class="step">
+  <p class="t">② PowerShell을 닫고 <u>새 창</u>을 연 뒤, 설치 확인</p>
+  <button class="cp" data-c="c2">복사</button>
+  <pre id="c2">herdr-app --version
+hc --version</pre>
+  <p class="s">두 줄 모두 버전 숫자가 나오면 성공입니다.</p>
+</div>
+
+<h2><b>2</b>herdr-app 스킬 설치 (Codex에게 맡기기)</h2>
+<div class="step">
+  <p class="t">③ 시작 메뉴에서 Herdr 앱을 열고, 앱 안의 터미널 칸에서 Codex 실행</p>
+  <button class="cp" data-c="c3">복사</button>
+  <pre id="c3">codex</pre>
+  <p class="s">Codex가 없다면 아래 「에이전트가 아직 없을 때」에서 Codex를 먼저 설치하세요. 처음 실행하면 로그인 안내가 나옵니다.</p>
+</div>
+<div class="step">
+  <p class="t">④ Codex 입력창에 아래 요청을 붙여넣고 엔터</p>
+  <button class="cp" data-c="c4">복사</button>
+  <pre id="c4">skill-installer로 이 GitHub 주소의 스킬을 설치해 줘: https://github.com/BIGPPWONG/herdr-app-skills/tree/main/skills/herdr-app
+설치가 끝나면 설치된 폴더 경로를 알려 줘.</pre>
+  <p class="s">인터넷 접근이나 파일 저장을 허락하겠냐고 물으면, 위 주소와 Codex 스킬 폴더(<code>.codex\skills</code>)가 맞는지 보고 허락하세요.</p>
+</div>
+<div class="step">
+  <p class="t">⑤ Codex를 껐다가 새로 시작해서 확인</p>
+  <button class="cp" data-c="c5">복사</button>
+  <pre id="c5">Herdr 상태 알려 줘</pre>
+  <p class="s">Codex가 <code>herdr-app status</code> 같은 명령을 실행해 현재 상태를 말해 주면 성공입니다. 설치 직후 한 번에 안 보이면 Codex를 완전히 껐다 켜세요.</p>
+</div>
+<div class="note">이 스킬 저장소는 커뮤니티가 만든 것이고 공식이 아닙니다. 스킬은 짧은 안내판이고, 실제 명령 설명서는 내 앱이 직접 갖고 있습니다. 설치 없이 설명서만 보려면 <code>herdr-app --skill</code>, <code>hc --skill</code>을 실행하세요.</div>
+
+<details>
+  <summary>에이전트가 아직 없을 때 (CLI 설치 명령)</summary>
+  <div class="step" style="border:0;padding:8px 0">
+    <p class="t">Claude Code</p>
+    <button class="cp" data-c="a1">복사</button>
+    <pre id="a1">irm https://claude.ai/install.ps1 | iex</pre>
+    <p class="t" style="margin-top:12px">Codex</p>
+    <button class="cp" data-c="a2">복사</button>
+    <pre id="a2">powershell -ExecutionPolicy ByPass -c "irm https://chatgpt.com/codex/install.ps1 | iex"</pre>
+    <p class="t" style="margin-top:12px">Antigravity (agy)</p>
+    <button class="cp" data-c="a3">복사</button>
+    <pre id="a3">irm https://antigravity.google/cli/install.ps1 | iex</pre>
+    <p class="t" style="margin-top:12px">Grok</p>
+    <button class="cp" data-c="a4">복사</button>
+    <pre id="a4">irm https://x.ai/cli/install.ps1 | iex</pre>
+    <p class="s">설치 뒤에는 PowerShell을 새로 열고 <code>claude --version</code>, <code>codex --version</code>, <code>agy --version</code>, <code>grok --version</code>으로 확인합니다. 처음 실행하면 로그인 안내가 나옵니다.</p>
+  </div>
+</details>
+
+<div class="note"><b>막히면</b> ① 명령을 못 찾겠다고 하면 PowerShell을 닫고 새 창에서 다시 합니다. ② 백신이 설치를 막으면 백신을 끄지 말고 메시지를 강사에게 보여 주세요. ③ 인터넷에서 가져온 명령은 위 주소(<code>releases.herdr.dev</code>, <code>claude.ai</code>, <code>chatgpt.com</code> 등)가 맞는지 보고 실행하세요. ④ 스킬이 안 깔렸다고 하면 Codex를 새로 켜고 ④의 요청을 한 번 더 보내세요.</div>
+
+<p class="s">2026-12-21 기준. 주소는 모두 열리는 것을 확인했고, Codex의 skill-installer가 GitHub 주소 설치를 지원하는 것은 맥의 Codex 안에서 확인했습니다. 윈도우 PC에서 직접 실행해 본 것은 아닙니다.</p>
+</main>
+<script>
+document.querySelectorAll('.cp').forEach(function(b){
+  b.addEventListener('click',function(){
+    var t=document.getElementById(b.getAttribute('data-c')).textContent;
+    function ok(){var o=b.textContent;b.classList.add('done');b.textContent='복사됨';setTimeout(function(){b.classList.remove('done');b.textContent=o},1400)}
+    function fb(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){}document.body.removeChild(a)}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}
+  });
+});
+</script>
+</body>
+</html>

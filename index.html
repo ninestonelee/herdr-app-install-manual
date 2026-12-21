@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>윈도우에 허더 앱과 herdr-app 스킬 설치</title>
+<title>허더 앱과 herdr-app 스킬 설치 (윈도우·맥)</title>
 <style>
 :root{--bg:#eef4f2;--ink:#12263a;--muted:#6d8192;--navy:#173a5d;--teal:#089aa2;--teal-soft:#e1f3f3;--teal-deep:#066c72;--line:#d9e5e2;--code-bg:#102234;--code-ink:#d9e8eb;--amber:#c98712;--amber-soft:#fbf0d9;--green:#17996a}
 *{box-sizing:border-box}
@@ -25,23 +25,47 @@ code{background:var(--teal-soft);color:var(--teal-deep);padding:1px 6px;border-r
 .s{font-size:13.5px;color:var(--muted)}
 details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:10px 0}
 summary{cursor:pointer;font-weight:700}
+.os{display:flex;margin:14px 0 4px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.os button{flex:1;border:0;background:transparent;padding:11px;font:inherit;font-weight:700;color:var(--muted);cursor:pointer}
+.os button[aria-pressed=true]{background:var(--teal);color:#fff}
+.m{display:none}
+body.is-mac .m{display:revert}
+body.is-mac .w{display:none}
 </style>
 </head>
 <body>
 <main>
 <header>
-  <h1>윈도우에 허더(Herdr) 앱과<br>herdr-app 스킬 설치</h1>
-  <p>PowerShell을 열고, 아래 상자의 <b>복사</b>를 눌러 붙여넣기만 하면 됩니다. (붙여넣기는 창 안에서 마우스 오른쪽 클릭)</p>
+  <h1>허더(Herdr) 앱과<br>herdr-app 스킬 설치</h1>
+  <p class="w">PowerShell을 열고, 아래 상자의 <b>복사</b>를 눌러 붙여넣기만 하면 됩니다. (붙여넣기는 창 안에서 마우스 오른쪽 클릭)</p>
+  <p class="m">터미널을 열고(<b>⌘+Space</b> → “터미널” 입력), 아래 상자의 <b>복사</b>를 눌러 붙여넣고 엔터를 누르면 됩니다.</p>
 </header>
+<div class="os" role="group" aria-label="운영체제 선택">
+  <button id="bWin" aria-pressed="true">윈도우</button>
+  <button id="bMac" aria-pressed="false">맥북 (맥)</button>
+</div>
 
 <h2><b>1</b>허더 앱 설치</h2>
-<div class="step">
+<div class="step m">
+  <p class="t">① 터미널에 붙여넣고 엔터</p>
+  <button class="cp" data-c="m1">복사</button>
+  <pre id="m1">curl -fsSL https://releases.herdr.dev/app/install.sh | sh</pre>
+  <p class="s"><b>애플 실리콘(M1 이후) 맥만</b> 됩니다. 공식 배포 목록에 인텔 맥용 앱이 없습니다. 끝나면 <code>Herdr is installed.</code>가 나옵니다. 앱과 엔진(<code>hc</code>)이 함께 깔립니다.</p>
+</div>
+<div class="step w">
   <p class="t">① PowerShell에 붙여넣고 엔터</p>
   <button class="cp" data-c="c1">복사</button>
   <pre id="c1">irm https://releases.herdr.dev/app/install.ps1 | iex</pre>
   <p class="s">x64 윈도우 10(1803 이상)에서 됩니다. 앱과 함께 엔진(herdr-core, 명령 이름 <code>hc</code>)도 깔리고, 시작 메뉴에 Herdr가 생깁니다.</p>
 </div>
-<div class="step">
+<div class="step m">
+  <p class="t">② 터미널을 닫고 <u>새 창</u>을 연 뒤, 설치 확인</p>
+  <button class="cp" data-c="m2">복사</button>
+  <pre id="m2">herdr-app --version
+hc --version</pre>
+  <p class="s">두 줄 모두 버전 숫자가 나오면 성공입니다. 설치 화면에 “Add … to your PATH”라는 안내가 나왔다면 그대로 따른 뒤 새 창에서 다시 확인하세요.</p>
+</div>
+<div class="step w">
   <p class="t">② PowerShell을 닫고 <u>새 창</u>을 연 뒤, 설치 확인</p>
   <button class="cp" data-c="c2">복사</button>
   <pre id="c2">herdr-app --version
@@ -51,7 +75,7 @@ hc --version</pre>
 
 <h2><b>2</b>herdr-app 스킬 설치 (Codex에게 맡기기)</h2>
 <div class="step">
-  <p class="t">③ 시작 메뉴에서 Herdr 앱을 열고, 앱 안의 터미널 칸에서 Codex 실행</p>
+  <p class="t">③ <span class="w">시작 메뉴</span><span class="m">Spotlight(⌘+Space)</span>에서 Herdr 앱을 열고, 앱 안의 터미널 칸에서 Codex 실행</p>
   <button class="cp" data-c="c3">복사</button>
   <pre id="c3">codex</pre>
   <p class="s">Codex가 없다면 아래 「에이전트가 아직 없을 때」에서 Codex를 먼저 설치하세요. 처음 실행하면 로그인 안내가 나옵니다.</p>
@@ -61,7 +85,7 @@ hc --version</pre>
   <button class="cp" data-c="c4">복사</button>
   <pre id="c4">skill-installer로 이 GitHub 주소의 스킬을 설치해 줘: https://github.com/BIGPPWONG/herdr-app-skills/tree/main/skills/herdr-app
 설치가 끝나면 설치된 폴더 경로를 알려 줘.</pre>
-  <p class="s">인터넷 접근이나 파일 저장을 허락하겠냐고 물으면, 위 주소와 Codex 스킬 폴더(<code>.codex\skills</code>)가 맞는지 보고 허락하세요.</p>
+  <p class="s">인터넷 접근이나 파일 저장을 허락하겠냐고 물으면, 위 주소와 Codex 스킬 폴더(<code class="w">.codex\skills</code><code class="m">~/.codex/skills</code>)가 맞는지 보고 허락하세요.</p>
 </div>
 <div class="step">
   <p class="t">⑤ Codex를 껐다가 새로 시작해서 확인</p>
@@ -71,7 +95,7 @@ hc --version</pre>
 </div>
 <div class="note">이 스킬 저장소는 커뮤니티가 만든 것이고 공식이 아닙니다. 스킬은 짧은 안내판이고, 실제 명령 설명서는 내 앱이 직접 갖고 있습니다. 설치 없이 설명서만 보려면 <code>herdr-app --skill</code>, <code>hc --skill</code>을 실행하세요.</div>
 
-<details>
+<details class="w">
   <summary>에이전트가 아직 없을 때 (CLI 설치 명령)</summary>
   <div class="step" style="border:0;padding:8px 0">
     <p class="t">Claude Code</p>
@@ -89,12 +113,37 @@ hc --version</pre>
     <p class="s">설치 뒤에는 PowerShell을 새로 열고 <code>claude --version</code>, <code>codex --version</code>, <code>agy --version</code>, <code>grok --version</code>으로 확인합니다. 처음 실행하면 로그인 안내가 나옵니다.</p>
   </div>
 </details>
+<details class="m">
+  <summary>에이전트가 아직 없을 때 (CLI 설치 명령)</summary>
+  <div class="step" style="border:0;padding:8px 0">
+    <p class="t">Claude Code</p>
+    <button class="cp" data-c="b1">복사</button>
+    <pre id="b1">curl -fsSL https://claude.ai/install.sh | bash</pre>
+    <p class="t" style="margin-top:12px">Codex</p>
+    <button class="cp" data-c="b2">복사</button>
+    <pre id="b2">curl -fsSL https://chatgpt.com/codex/install.sh | sh</pre>
+    <p class="t" style="margin-top:12px">Antigravity (agy)</p>
+    <button class="cp" data-c="b3">복사</button>
+    <pre id="b3">curl -fsSL https://antigravity.google/cli/install.sh | bash</pre>
+    <p class="t" style="margin-top:12px">Grok</p>
+    <button class="cp" data-c="b4">복사</button>
+    <pre id="b4">curl -fsSL https://x.ai/cli/install.sh | bash</pre>
+    <p class="s">설치 뒤에는 터미널을 새로 열고 <code>claude --version</code>, <code>codex --version</code>, <code>agy --version</code>, <code>grok --version</code>으로 확인합니다. 처음 실행하면 로그인 안내가 나옵니다.</p>
+  </div>
+</details>
 
-<div class="note"><b>막히면</b> ① 명령을 못 찾겠다고 하면 PowerShell을 닫고 새 창에서 다시 합니다. ② 백신이 설치를 막으면 백신을 끄지 말고 메시지를 강사에게 보여 주세요. ③ 인터넷에서 가져온 명령은 위 주소(<code>releases.herdr.dev</code>, <code>claude.ai</code>, <code>chatgpt.com</code> 등)가 맞는지 보고 실행하세요. ④ 스킬이 안 깔렸다고 하면 Codex를 새로 켜고 ④의 요청을 한 번 더 보내세요.</div>
+<div class="note m"><b>막히면</b> ① 명령을 못 찾겠다고 하면 터미널을 닫고 새 창에서 다시 합니다. ② 설치 화면에 PATH 안내가 나오면 그대로 따르세요. ③ 인터넷에서 가져온 명령은 위 주소(<code>releases.herdr.dev</code>, <code>claude.ai</code>, <code>chatgpt.com</code> 등)가 맞는지 보고 실행하세요. ④ 스킬이 안 깔렸다고 하면 Codex를 새로 켜고 ④의 요청을 한 번 더 보내세요.</div>
+<div class="note w"><b>막히면</b> ① 명령을 못 찾겠다고 하면 PowerShell을 닫고 새 창에서 다시 합니다. ② 백신이 설치를 막으면 백신을 끄지 말고 메시지를 강사에게 보여 주세요. ③ 인터넷에서 가져온 명령은 위 주소(<code>releases.herdr.dev</code>, <code>claude.ai</code>, <code>chatgpt.com</code> 등)가 맞는지 보고 실행하세요. ④ 스킬이 안 깔렸다고 하면 Codex를 새로 켜고 ④의 요청을 한 번 더 보내세요.</div>
 
-<p class="s">2026-12-21 기준. 주소는 모두 열리는 것을 확인했고, Codex의 skill-installer가 GitHub 주소 설치를 지원하는 것은 맥의 Codex 안에서 확인했습니다. 윈도우 PC에서 직접 실행해 본 것은 아닙니다.</p>
+<p class="s">2026-12-21 기준. 설치 주소는 모두 열리는 것을 확인했고, Codex의 skill-installer가 GitHub 주소 설치를 지원하는 것은 맥의 Codex 안에서 확인했습니다. 윈도우와 맥 모두 설치 명령을 처음부터 새로 실행해 본 것은 아닙니다(이 맥북에는 이미 설치돼 있습니다).</p>
 </main>
 <script>
+(function(){
+  var w=document.getElementById('bWin'),m=document.getElementById('bMac');
+  function set(mac){document.body.classList.toggle('is-mac',mac);w.setAttribute('aria-pressed',!mac);m.setAttribute('aria-pressed',mac)}
+  w.onclick=function(){set(false)};m.onclick=function(){set(true)};
+  set(/Mac/i.test(navigator.platform||'')&&!/iPhone|iPad/i.test(navigator.userAgent));
+})();
 document.querySelectorAll('.cp').forEach(function(b){
   b.addEventListener('click',function(){
     var t=document.getElementById(b.getAttribute('data-c')).textContent;
